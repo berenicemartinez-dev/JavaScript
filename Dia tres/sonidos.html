@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        audio::-webkit-media-controls-panel{
+            background-color: coral;
+        }
+    </style>
+</head>
+<body>
+    <h3>Prueba 1</h3>
+    <input type="number" id="ingresarTiempo">
+    <button onclick="nuevoIngreso()">Boton Alarma</button>
+    <h1 id="textoAlarma" style="color: lightskyblue;">APAGADO</h1>
+
+    <audio id="audioAlarma">
+        <source src="Audios/alarma.mp3" type="audio/mp3">
+        sonido no habilitado
+    </audio>
+    <!-- prueba2 -->
+    <h3>Prueba 2</h3>
+    <input type="number" id="ingresar">
+    <button onclick="nuevaAlarma()">Alarma</button>
+    <h1 id="alarmaSonido" style="color: lightskyblue;">APAGADO</h1>
+
+    <audio id="audioAlarma2" controls>
+        <source src="Audios/alarma.mp3" type="audio/mp3">
+        sonido no habilitado
+    </audio>
+
+
+    <script>
+        let elementoTiempo = document.getElementById("ingresarTiempo");
+        let elementoTextoAlarma = document.getElementById("textoAlarma");
+        let elementoSonidoAlarma = document.getElementById("audioAlarma");
+
+        function nuevoIngreso(){
+            setTimeout(tiempoCumplido3, 1000 * elementoTiempo.value);
+        }
+        function tiempoCumplido3(){
+            elementoTextoAlarma.textContent = "ENCENDIDO";
+            elementoTextoAlarma.style.color = "green";
+            elementoSonidoAlarma.play();
+        }
+
+        // funcion para la prueba 2 
+        let elementoAlarma = document.getElementById("ingresar");
+        let elementoAlarmaSonido = document.getElementById("alarmaSonido");
+        let elementoSonido = document.getElementById("audioAlarma2");
+
+        function nuevaAlarma(){
+            setTimeout(tiempoCumplido, 1000 * elementoAlarma.value);
+        }
+        function tiempoCumplido(){
+            elementoAlarmaSonido.textContent = "ENCENDIDO";
+            elementoAlarmaSonido.style.color = "green";
+            elementoSonido.play();
+        }
+    </script>
+</body>
+</html>

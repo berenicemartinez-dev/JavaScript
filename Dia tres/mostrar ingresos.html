@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>Ingresa tu nombre</p>
+    <input type="text" id="nombreDeUsuario">
+    <button onclick = "mostarNombre()">Ingresar</button> 
+    <h1 id="salida">No sé tu nombre</h1>
+
+
+     <input type="text" id="inputTexto" value="Este es un mensaje">
+        <button onclick="mostrarTexto()">Click aqui</button>
+        <h1 id="titulo"></h1>
+
+
+    <script>
+        function mostarNombre(){
+            let elementoNombre = document.getElementById("nombreDeUsuario");
+            let elementoTexto = document.getElementById("salida");
+
+            elementoTexto.textContent = "Tu te llamas "+ elementoNombre.value;
+        }
+
+        function mostrarTexto(){
+                let nombre = document.getElementById("inputTexto");
+                let mostrar = document.getElementById("titulo");
+                
+                mostrar.textContent = nombre.value;
+        }
+    </script>
+</body>
+</html>

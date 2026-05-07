@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario</title>
+</head>
+<body onload="startPlay()">
+    
+    <h2>Formulario </h2>
+    <h3 id="tiempo" style="color: lightskyblue;"></h3>
+
+    <p>1. Nombre</p>
+    <input type="text" id="uno">
+    <p>2. Edad</p>
+    <input type="number" id="dos">
+    <p>3. Color favorito</p>
+    <input type="text" id="tres">
+    <p>4. Canción favorita</p>
+    <input type="text" id="cuatro">
+    <br><br>
+    <button onclick="finalizar()">Finalizar</button>
+    <br><br>
+    <button onclick="volverAIntentar()">Volver a intentar</button>
+    
+    <audio id="audioAlarma" >
+        <source src="../Audios/alarma.mp3" type="audio/mpeg">
+        sonido no habilitado
+    </audio>
+
+    <script>
+        let tiempoTerminado;
+        let intervaloDeTiempo;
+
+        function startPlay(){
+            tiempoTerminado = setTimeout(tiempoCumplido, 30000);
+            intervaloDeTiempo = setInterval(ticTac, 1000);
+            document.getElementById("tiempo").textContent = 30;
+        }
+
+        function ticTac(){
+            let tiempos = document.getElementById("tiempo").textContent;
+
+            document.getElementById("tiempo").textContent = tiempos - 1;
+        }
+
+        function tiempoCumplido(){
+            clearInterval(intervaloDeTiempo);
+            document.getElementById("tiempo").textContent = 0;
+            document.getElementById("audioAlarma").play();
+            alert("Se acabo el tiempo vuelve a intentarlo");
+        }
+
+        function finalizar() {
+            clearTimeout(tiempoTerminado);                             
+            clearInterval(intervaloDeTiempo);
+            let fecha = new Date();
+            let respuestaUno = document.getElementById("uno").value;
+            let respuestaDos = document.getElementById("dos").value;
+            let respuestaTres = document.getElementById("tres").value;
+            let respuestaCuatro = document.getElementById("cuatro").value;
+
+            let mensaje = fecha.toLocaleDateString("es-ES") + "\n" + 
+            "1. "+ respuestaUno + "\n"+
+            "2. "+ respuestaDos + "\n"+
+            "3. "+ respuestaTres + "\n"+
+            "4. "+ respuestaCuatro ;
+            alert(mensaje);
+        }
+
+        function volverAIntentar(){
+            location.reload();
+        }
+
+    </script>
+</body>
+</html>

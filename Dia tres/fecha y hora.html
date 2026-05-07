@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="fecha y hora.css">
+</head>
+<body onload="comenzarReloj()">
+    
+    <!-- Primer prueba -->
+    <input type="number" id="tiempoElegido">
+    <button onclick="comenzarTemporizador()">Alarma</button>
+    <h1 id="alarmaSonido" style="color: lightskyblue;">00:00:00</h1>
+
+    <audio id="audioAlarma" >
+        <source src="Audios/alarma.mp3" type="audio/mp3">
+        sonido no habilitado
+    </audio>
+
+    <!-- segunda prueba -->
+    <button onclick="mostrarFecha()">Fecha</button>
+    <br><br>
+
+    <!-- Tercer prueba -->
+    <button onclick="mostrarFecha2()">Fecha2</button>
+
+
+    <script>
+        // Primer prueba
+        let elementoAlarma = document.getElementById("tiempoElegido");
+        let elementoAlarmaSonido = document.getElementById("alarmaSonido");
+        let elementoSonido = document.getElementById("audioAlarma");
+
+        function comenzarTemporizador(){
+            setTimeout(tiempoCumplido, 1000 * elementoAlarma.value);
+        }
+        function tiempoCumplido(){
+            elementoAlarmaSonido.style.color = "green";
+            elementoSonido.play();
+        }
+        function comenzarReloj(){
+            setInterval(ticTac, 1000);
+        }
+        function ticTac(){
+            let tiempoActual = new Date();
+            let hora = tiempoActual.getHours();
+            let minutos = tiempoActual.getMinutes();
+            let segundos = String(tiempoActual.getSeconds()).padStart
+            (2, "0");
+
+            let textoHora = hora + ":" + minutos + ":" + segundos;
+            elementoAlarmaSonido.textContent = textoHora;
+        }
+
+        // Segunda Prueba
+        function mostrarFecha() {
+            let fecha = new Date();
+            alert(fecha.toLocaleDateString('es-ES'));
+        }
+
+        // Tercer Prueba
+        function mostrarFecha2() {
+            setInterval(test, 1000);
+            let fecha2 = new Date();
+        }
+        function test() {
+            console.log("+1 segundo"); 
+            
+        }
+    </script>
+</body>
+</html>

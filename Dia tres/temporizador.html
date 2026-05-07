@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body> 
+    <!-- primer prueba -->
+     <h3>Prueba 1</h3>
+    <button onclick="comenzarTiempo()"> Alarma</button>
+    <br><br>
+
+    <!-- segunda prueba -->
+     <h3>Prueba 2</h3>
+    <input type="number" id="tiempoElegido">
+    <button onclick="nuevoTiempo()">Alarma2</button>
+    <br><br>
+
+    <!-- Tercera prueba -->
+    <h3>Prueba 3</h3>
+    <input type="number" id="ingresarTiempo">
+    <button onclick="nuevoIngreso()">Nueva Alarma</button>
+    <h1 id="textoAlarma" style="color: lightskyblue;">APAGADO</h1>
+    
+    <script>
+        // funcion para la primer prueba
+        function comenzarTiempo(){
+            setTimeout(tiempoCumplido, 1000 * 5);
+        }
+        function tiempoCumplido(){
+            alert("Se acabo el tiempo")
+        }
+
+        // funcion para la segunda prueba
+        let elementoSegundos = document.getElementById("tiempoElegido");
+        function nuevoTiempo(){
+            setTimeout(tiempoCumplido2, 1000 * elementoSegundos.value);
+        }
+        function tiempoCumplido2(){
+            alert("El tiempo que elegiste se acabo")
+        }
+
+         // funcion para la Tercera prueba
+        let elementoTiempo = document.getElementById("ingresarTiempo");
+        let elementoTextoAlarma = document.getElementById("textoAlarma");
+
+        function nuevoIngreso(){
+            setTimeout(tiempoCumplido3, 1000 * elementoTiempo.value);
+        }
+        function tiempoCumplido3(){
+            elementoTextoAlarma.textContent = "ENCENDIDO";
+            elementoTextoAlarma.style.color = "green";
+        }
+    </script>
+</body>
+</html>
